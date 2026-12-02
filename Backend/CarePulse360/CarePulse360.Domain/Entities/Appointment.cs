@@ -1,10 +1,12 @@
-﻿using CarePulse360.Domain.Enumerators;
+﻿using CarePulse360.Domain.Common;
+using CarePulse360.Domain.Enumerators;
+using CarePulse360.Domain.Events.Appointment;
 using CarePulse360.Domain.Exceptions;
 using CarePulse360.Domain.ValueObjects;
 
 namespace CarePulse360.Domain.Entities;
 
-public class Appointment
+public class Appointment : AggregateRoot
 {
     public Guid Id { get; private set; }
     public Guid IdPatient { get; private set; }
@@ -27,6 +29,8 @@ public class Appointment
         IdConsultingRoom = idConsultingRoom;
         MedicalSlot = medicalSlot;
         Status = AppointmentStatus.Requested;
+
+        AddDomainEvent(new AppointmentRequestedEvent(Id, IdPatient, IdDoctor, IdConsultingRoom, Status, MedicalSlot.StartTime, MedicalSlot.EndTime));
     }
 
     public void Cancel()
