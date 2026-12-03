@@ -1,6 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Wolverine;
-using Wolverine.EntityFrameworkCore;
 
 
 namespace CarePulse360.Application;
