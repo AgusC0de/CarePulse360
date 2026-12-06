@@ -1,0 +1,9 @@
+EfEntities
+
+
+Tip para Mapster
+Cuando inicialices Mapster en tu Program.cs, asegúrate de registrar los perfiles del assembly de persistencia:
+
+
+var config = TypeAdapterConfig.GlobalSettings;
+config.Scan(typeof(MiProyectoDbContext).Assembly);

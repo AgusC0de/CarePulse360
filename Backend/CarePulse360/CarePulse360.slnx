@@ -10,6 +10,9 @@
     <Project Path="CarePulse360.Infrastructure/CarePulse360.Infrastructure.csproj" Id="dc162425-3df1-437c-b5a8-7acf1ff348da" />
     <Project Path="CarePulse360.Persistence/CarePulse360.Persistence.csproj" Id="85f882d6-5e0b-4039-bd0c-8da10db74de3" />
   </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Notes.txt" />
+  </Folder>
   <Folder Name="/Tests/">
     <Project Path="CarePulse360.Tests/CarePulse360.Tests.csproj" Id="2d0d4962-dff2-4d25-8852-425122a428fc" />
   </Folder>
