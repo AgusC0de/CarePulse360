@@ -3,7 +3,7 @@
 
 namespace CarePulse360.Application;
 
-public static class ApplicationServicesRegister
+public static class DependencyInjection
 {
     public static void RegisterApplicationServices(this IServiceCollection services)
     {
