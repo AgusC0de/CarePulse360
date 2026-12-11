@@ -10,7 +10,6 @@
     <Folder Include="DbContext\" />
     <Folder Include="EfEntities\" />
     <Folder Include="Configurations\" />
-    <Folder Include="Mappings\" />
     <Folder Include="Repositories\" />
   </ItemGroup>
 
@@ -22,6 +21,10 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CarePulse360.Domain\CarePulse360.Domain.csproj" />
   </ItemGroup>
 
 </Project>

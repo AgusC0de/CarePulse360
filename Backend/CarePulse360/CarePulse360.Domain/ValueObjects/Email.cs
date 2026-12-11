@@ -19,5 +19,7 @@ public record class Email
         if (!EmailRegex.IsMatch(value))
             throw new BusinessRuleException("Invalid email format.");
 
+        Value = value;
+
     }
 }

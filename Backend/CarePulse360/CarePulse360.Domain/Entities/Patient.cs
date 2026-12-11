@@ -11,6 +11,8 @@ public class Patient
     public string? LastName2 { get; private set; } = null;
     public Email Email { get; private set; } = null!;
 
+    private Patient() { }
+
     public Patient(string firstName, string lastName1, string? lastName2, Email email)
     {
         ValidateInputParameters(firstName, lastName1, email);
@@ -84,4 +86,14 @@ public class Patient
         EnforceBusinessRulesLastName1(lastName1);
         EnforceBusinessRulesEmail(email);
     }
+
+    internal static Patient Restore(Guid id, string firstName, string lastName1, string lastName2, string email) => 
+    new()
+    {
+        Id = id,
+        FirstName = firstName,
+        LastName1 = lastName1,
+        LastName2 = lastName2,
+        Email = new Email(email)
+    };
 }

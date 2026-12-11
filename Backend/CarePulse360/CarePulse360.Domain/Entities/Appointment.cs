@@ -18,6 +18,8 @@ public class Appointment : AggregateRoot
     public Doctor? Doctor { get; private set; }
     public ConsultingRoom? ConsultingRoom { get; private set; }
 
+    public Appointment() { }
+
     public Appointment(Guid idPatient, Guid idDoctor, Guid idConsultingRoom, MedicalSlot medicalSlot)
     {
         if (medicalSlot.StartTime < DateTime.UtcNow)        
@@ -55,5 +57,14 @@ public class Appointment : AggregateRoot
             throw new BusinessRuleException("Only confirmed appointments can be completed.");
 
         Status = AppointmentStatus.Completed;
-    }        
+    }
+
+    internal static Appointment Restore(Guid id, Guid idPatient, Guid idDoctor, AppointmentStatus status) =>
+        new()
+        {
+            Id = id,
+            IdPatient = idPatient,
+            IdDoctor = idDoctor,
+            Status = status
+        };
 }
